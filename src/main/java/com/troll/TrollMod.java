@@ -278,7 +278,7 @@ public class TrollMod implements ModInitializer {
         }
         Team team = scoreboard.addTeam(teamName);
         team.setPrefix(Text.literal(prefix + " "));
-        scoreboard.addPlayerToTeam(target.getGameProfile().getName(), team);
+        scoreboard.addScoreHolderToTeam(target.getGameProfile().getName(), team);
         return feedback(ctx, name(target) + " теперь в игре виден как «" + prefix + " " + name(target) + "»");
     }
 
