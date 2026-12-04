@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "trollcommands",
+  "version": "${version}",
+  "name": "TrollCommands",
+  "description": "Серверные тролль-команды: fakejoin, fakeop, sound, look, fakeblock, thunder, rename, vanish, sky. Только для своих серверов :)",
+  "authors": ["Kimi"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.troll.TrollMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}
