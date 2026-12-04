@@ -16,11 +16,12 @@ import net.minecraft.block.BlockState;
 import net.minecraft.command.CommandRegistryAccess;
 import net.minecraft.command.argument.BlockStateArgumentType;
 import net.minecraft.command.argument.EntityArgumentType;
-import net.minecraft.entity.PositionFlag;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.network.packet.s2c.play.BlockUpdateS2CPacket;
+import net.minecraft.network.packet.s2c.play.PlaySoundS2CPacket;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.Registries;
 import net.minecraft.scoreboard.Scoreboard;
@@ -91,7 +92,7 @@ public class TrollMod implements ModInitializer {
                 ServerPlayerEntity p = handler.player;
                 BlockPos ground = p.getServerWorld().getTopPosition(Heightmap.Type.MOTION_BLOCKING, p.getBlockPos());
                 p.teleport(p.getServerWorld(), ground.getX() + 0.5, ground.getY() + 1,
-                        ground.getZ() + 0.5, Set.of(), p.getYaw(), p.getPitch(), false);
+                        ground.getZ() + 0.5, Set.of(), p.getYaw(), p.getPitch());
             }
         });
     }
@@ -211,7 +212,8 @@ public class TrollMod implements ModInitializer {
                     + "entity.creeper.primed, block.end_portal.spawn)"));
             return 0;
         }
-        target.playSound(soundEvent, SoundCategory.PLAYERS, 1.0F, 1.0F);
+        target.networkHandler.sendPacket(new PlaySoundS2CPacket(RegistryEntry.of(soundEvent), SoundCategory.PLAYERS,
+                target.getX(), target.getY(), target.getZ(), 1.0F, 1.0F, target.getRandom().nextLong()));
         return feedback(ctx, "Звук " + identifier + " проигран только для " + name(target));
     }
 
@@ -227,7 +229,7 @@ public class TrollMod implements ModInitializer {
         ServerPlayerEntity target = target(ctx);
         ServerWorld world = target.getServerWorld();
         target.teleport(world, target.getX(), target.getY(), target.getZ(),
-                Set.of(), target.getYaw() + angle, target.getPitch(), false);
+                Set.of(), target.getYaw() + angle, target.getPitch());
         return feedback(ctx, "Камера " + name(target) + " развернута на " + angle + "°");
     }
 
@@ -306,7 +308,7 @@ public class TrollMod implements ModInitializer {
 
         double newY = Math.min(target.getY() + height, world.getTopY() - 2);
         target.teleport(world, target.getX(), newY, target.getZ(),
-                Set.of(), target.getYaw(), target.getPitch(), false);
+                Set.of(), target.getYaw(), target.getPitch());
 
         long seconds = Math.max(15, height / 3 + 15);
         SKY_PROTECTED.put(target.getUuid(), System.currentTimeMillis() + seconds * 1000L);
